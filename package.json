@@ -1,0 +1,26 @@
+{
+  "name": "weread-headless",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless WeRead domain primitives, CLI, and zero-dependency stdio MCP server.",
+  "engines": {
+    "node": ">=22.11.0"
+  },
+  "bin": {
+    "weread-headless": "./bin/weread-headless.mjs",
+    "weread-mcp": "./bin/weread-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./mcp": "./src/mcp/server.mjs",
+    "./core/*": "./src/core/*"
+  },
+  "dependencies": {
+    "playwright-core": "^1.65.2"
+  },
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "mcp": "node ./bin/weread-mcp.mjs"
+  }
+}
