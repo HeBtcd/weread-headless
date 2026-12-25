@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { attachGhostModeRoute, createBrowserSession, shouldBlockGhostRequest } from '../src/core/browser.mjs';
 import { createConfigStore, resolvePaths } from '../src/core/config.mjs';
+import { selectBestCapture } from '../src/core/reader.mjs';
 
 test('shouldBlockGhostRequest blocks only POST /web/book/read', () => {
   assert.equal(shouldBlockGhostRequest('https://weread.qq.com/web/book/read', 'POST'), true);
@@ -79,4 +80,45 @@ test('BrowserSession enqueue serializes concurrent operations with max concurren
   } finally {
     fs.rmSync(home, { recursive: true, force: true });
   }
+});
+
+test('selectBestCapture filters stale URL captures and picks highest co-span count', () => {
+  const oldUrl = 'https://weread.qq.com/web/reader/0633241059b4260632af2bf';
+  const newUrl = 'https://weread.qq.com/web/reader/0633241059b4260632af2bfkf7132c6022cf7177163c01c';
+  const makeHtml = (spanCount, padLen = 0) =>
+    Array.from({ length: spanCount }, (_, i) => `<span data-wr-co="${i}">a</span>`).join('') + 'x'.repeat(padLen);
+
+  const staleCap = { url: oldUrl, ts: 1, html: makeHtml(137, 8000) };
+  const stubCap = { url: newUrl, ts: 2, html: makeHtml(2, 1200) };
+  const realCap = { url: newUrl, ts: 3, html: makeHtml(500, 1000) };
+
+  const pickedFull = selectBestCapture([staleCap, stubCap, realCap], {
+    navigated: true,
+    urlBeforeClick: oldUrl,
+    currentUrl: newUrl,
+  });
+  assert.equal(pickedFull.capture, realCap);
+  assert.equal(pickedFull.coSpanCount, 500);
+
+  const pickedStub = selectBestCapture([staleCap, stubCap], {
+    navigated: true,
+    urlBeforeClick: oldUrl,
+    currentUrl: newUrl,
+  });
+  assert.equal(pickedStub.capture, stubCap);
+  assert.notEqual(pickedStub.capture, staleCap);
+
+  const pickedNone = selectBestCapture([staleCap], {
+    navigated: true,
+    urlBeforeClick: oldUrl,
+    currentUrl: newUrl,
+  });
+  assert.equal(pickedNone, null);
+
+  const pickedNoNav = selectBestCapture([stubCap, staleCap, realCap], {
+    navigated: false,
+    urlBeforeClick: oldUrl,
+    currentUrl: oldUrl,
+  });
+  assert.equal(pickedNoNav.capture, realCap);
 });

@@ -112,6 +112,7 @@ export function createMutator({ webHttp, reader } = {}) {
     markText,
     colorStyle = 4,
     style = 1,
+    type = 1,
   } = {}) {
     requireNonEmptyString(String(bookId ?? ''), 'MISSING_BOOK_ID', 'bookId');
     if (chapterUid === undefined || chapterUid === null || String(chapterUid) === '') {
@@ -129,56 +130,42 @@ export function createMutator({ webHttp, reader } = {}) {
       chapterTitle,
       reader,
     });
+    const plainMarkText = String(markText ?? resolved.markText ?? '');
+    const encodedMarkText = Buffer.from(plainMarkText, 'utf8').toString('base64');
     const payload = {
       bookId: String(bookId),
       chapterUid: Number.isNaN(Number(chapterUid)) ? chapterUid : Number(chapterUid),
       range: resolved.range,
-      markText: markText ?? resolved.markText,
+      markText: encodedMarkText,
       colorStyle: validColor,
       style: validStyle,
+      type: Number(type),
     };
     const res = await webHttp.request('POST', '/web/book/addBookmark', { body: payload });
-    return { ...res, requestBody: payload, ...(resolved.match ? { match: resolved.match } : {}) };
+    return {
+      ...res,
+      markText: plainMarkText,
+      requestBody: payload,
+      ...(resolved.match ? { match: resolved.match } : {}),
+    };
   }
 
   async function updateBookmark({
-    bookId,
-    encodeId,
-    chapterUid,
-    chapterTitle,
-    range,
-    abstract,
-    occurrence,
-    markText,
-    colorStyle = 4,
-    style = 1,
+    bookmarkId,
+    colorStyle = undefined,
+    style = undefined,
   } = {}) {
-    requireNonEmptyString(String(bookId ?? ''), 'MISSING_BOOK_ID', 'bookId');
-    if (chapterUid === undefined || chapterUid === null || String(chapterUid) === '') {
-      throw new WereadError('MISSING_CHAPTER_UID', 'chapterUid is required');
+    requireNonEmptyString(bookmarkId, 'INVALID_BOOKMARK_ID', 'bookmarkId');
+    if (colorStyle === undefined && style === undefined) {
+      throw new WereadError('INVALID_UPDATE', 'updateBookmark requires colorStyle and/or style');
     }
-    const validColor = validateColorStyle(colorStyle);
-    const validStyle = validateUnderlineStyle(style);
-    const resolved = await resolveRange({
-      range,
-      abstract: abstract ?? markText,
-      occurrence,
-      bookId,
-      encodeId,
-      chapterUid,
-      chapterTitle,
-      reader,
-    });
     const payload = {
-      bookId: String(bookId),
-      chapterUid: Number.isNaN(Number(chapterUid)) ? chapterUid : Number(chapterUid),
-      range: resolved.range,
-      markText: markText ?? resolved.markText,
-      colorStyle: validColor,
-      style: validStyle,
+      bookmarkId: String(bookmarkId),
+      ...(colorStyle !== undefined ? { colorStyle: validateColorStyle(colorStyle) } : {}),
+      ...(style !== undefined ? { style: validateUnderlineStyle(style) } : {}),
     };
     const res = await webHttp.request('POST', '/web/book/updateBookmark', { body: payload });
-    return { ...res, requestBody: payload, ...(resolved.match ? { match: resolved.match } : {}) };
+    return { ...res, requestBody: payload };
   }
 
   async function removeBookmark({ bookmarkId } = {}) {
@@ -264,7 +251,7 @@ export function createMutator({ webHttp, reader } = {}) {
 
   async function addToShelf({ bookIds } = {}) {
     const payload = { bookIds: normalizeBookIds(bookIds) };
-    const res = await webHttp.request('POST', '/web/shelf/addToShelf', { body: payload });
+    const res = await webHttp.request('POST', '/mp/shelf/addToShelf', { body: payload });
     return { ...res, requestBody: payload };
   }
 

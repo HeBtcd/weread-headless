@@ -152,6 +152,29 @@ test('mutate validates bookmark styles, ghost mode guard, and ambiguous abstract
     await mutate.updateProgress({ bookId: 'b1', chapterUid: 1, chapterOffset: 10, allowProgressWrite: true });
     assert.equal(calls.length, 2);
     assert.equal(calls[1].endpoint, '/web/book/read');
+
+    await mutate.addBookmark({ bookId: 'b1', chapterUid: 1, range: '0-2', markText: '测试', colorStyle: 4, style: 1 });
+    assert.equal(calls.length, 3);
+    assert.equal(calls[2].endpoint, '/web/book/addBookmark');
+    assert.equal(calls[2].opts.body.markText, Buffer.from('测试', 'utf8').toString('base64'));
+    assert.equal(calls[2].opts.body.type, 1);
+
+    await assert.rejects(
+      () => mutate.updateBookmark({ colorStyle: 5 }),
+      (err) => err.code === 'INVALID_BOOKMARK_ID',
+    );
+    await assert.rejects(
+      () => mutate.updateBookmark({ bookmarkId: 'bm-1' }),
+      (err) => err.code === 'INVALID_UPDATE',
+    );
+    await mutate.updateBookmark({ bookmarkId: 'bm-1', colorStyle: 5, style: 2 });
+    assert.equal(calls.length, 4);
+    assert.equal(calls[3].endpoint, '/web/book/updateBookmark');
+    assert.deepEqual(calls[3].opts.body, { bookmarkId: 'bm-1', colorStyle: 5, style: 2 });
+
+    await mutate.addToShelf({ bookIds: ['b1'] });
+    assert.equal(calls.length, 5);
+    assert.equal(calls[4].endpoint, '/mp/shelf/addToShelf');
   } finally {
     fs.rmSync(home, { recursive: true, force: true });
   }

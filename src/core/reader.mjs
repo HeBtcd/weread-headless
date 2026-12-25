@@ -21,6 +21,31 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+export function selectBestCapture(caps, { navigated = false, urlBeforeClick = '', currentUrl = '' } = {}) {
+  const list = Array.isArray(caps) ? caps.filter((c) => c && typeof c.html === 'string' && c.html.length > 0) : [];
+  if (list.length === 0) return null;
+
+  const filterByUrl = Boolean(navigated && currentUrl && urlBeforeClick && currentUrl !== urlBeforeClick);
+  const eligible = filterByUrl ? list.filter((c) => c.url === currentUrl) : list;
+  if (eligible.length === 0) return null;
+
+  let best = null;
+  for (const capture of eligible) {
+    const coSpanCount = (capture.html.match(/data-wr-co\s*=/gi) || []).length;
+    const htmlLen = capture.html.length;
+    const ts = Number(capture.ts) || 0;
+    if (
+      !best ||
+      coSpanCount > best.coSpanCount ||
+      (coSpanCount === best.coSpanCount && htmlLen > best.htmlLen) ||
+      (coSpanCount === best.coSpanCount && htmlLen === best.htmlLen && ts > best.ts)
+    ) {
+      best = { capture, coSpanCount, htmlLen, ts };
+    }
+  }
+  return best ? { capture: best.capture, coSpanCount: best.coSpanCount } : null;
+}
+
 function findChapterTitleInInfo(chapterInfoRaw, chapterUid) {
   const target = String(chapterUid);
   const sources = [
@@ -155,7 +180,15 @@ export function createReader({ paths, gateway, browserSession } = {}) {
     return record ? { record, cachePath } : null;
   }
 
-  async function captureChapterRecord({ bookId, encodeId, chapterUid, chapterTitle, ghostMode = true, timeoutMs = 20000 }) {
+  async function captureChapterRecord({
+    bookId,
+    encodeId,
+    chapterUid,
+    chapterTitle,
+    ghostMode = true,
+    timeoutMs = 20000,
+    settleMs = 1200,
+  }) {
     const resolvedEncodeId = await resolveEncodeId({ bookId, encodeId });
     const resolvedBookId = bookId ? String(bookId) : resolvedEncodeId;
     const resolvedTitle = await resolveChapterTitle({ bookId: resolvedBookId, chapterUid, chapterTitle });
@@ -168,10 +201,10 @@ export function createReader({ paths, gateway, browserSession } = {}) {
 
       await page.goto(targetUrl, { waitUntil: 'domcontentloaded' });
 
+      let navigated = false;
+      let urlBeforeClick = '';
+
       if (resolvedTitle) {
-        await page.evaluate(() => {
-          window.__weread_caps = [];
-        });
         const catalogBtn = page.locator('.readerControls_item.catalog').first();
         await catalogBtn.waitFor({ state: 'visible', timeout: timeoutMs });
         await catalogBtn.click();
@@ -194,20 +227,53 @@ export function createReader({ paths, gateway, browserSession } = {}) {
             details: { resolvedTitle, catalogCount: texts.length, sample: texts.slice(0, 20) },
           });
         }
+
+        urlBeforeClick = page.url();
+        await page.evaluate(() => {
+          window.__weread_caps = [];
+        });
         await items.nth(matchIdx).click();
+        navigated = true;
+
+        const navWaitEnd = Date.now() + Math.min(3000, timeoutMs);
+        while (Date.now() < navWaitEnd) {
+          if (page.url() !== urlBeforeClick) break;
+          await sleep(150);
+        }
       }
 
       const deadline = Date.now() + timeoutMs;
-      let capture = null;
+      let best = null;
+      let lastCapCount = -1;
+      let lastBestKey = '';
+      let lastChangeAt = Date.now();
+
       while (Date.now() < deadline) {
-        const caps = await page.evaluate(() => (Array.isArray(window.__weread_caps) ? window.__weread_caps : []));
-        if (caps.length > 0) {
-          capture = caps[caps.length - 1];
+        const snap = await page.evaluate(() => ({
+          currentUrl: String(location.href),
+          caps: Array.isArray(window.__weread_caps) ? window.__weread_caps : [],
+        }));
+        const candidate = selectBestCapture(snap.caps, {
+          navigated,
+          urlBeforeClick,
+          currentUrl: snap.currentUrl,
+        });
+        const bestKey = candidate
+          ? `${candidate.capture.url}|${candidate.coSpanCount}|${candidate.capture.html.length}|${candidate.capture.ts}`
+          : '';
+        if (snap.caps.length !== lastCapCount || bestKey !== lastBestKey) {
+          lastCapCount = snap.caps.length;
+          lastBestKey = bestKey;
+          lastChangeAt = Date.now();
+          best = candidate;
+        }
+        if (best && best.coSpanCount > 0 && Date.now() - lastChangeAt >= settleMs) {
           break;
         }
-        await sleep(300);
+        await sleep(250);
       }
 
+      const capture = best?.capture ?? null;
       if (!capture || !capture.html) {
         throw new WereadError('CHAPTER_CAPTURE_TIMEOUT', `No preRenderContent HTML captured within ${timeoutMs}ms`, {
           details: { targetUrl, chapterUid: resolvedChapterUid, chapterTitle: resolvedTitle },
