@@ -1,12 +1,45 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseCoIndex, locateAll } from './coindex.mjs';
 import { WEREAD_ORIGIN, readJsonIfExists, writeJsonAtomic } from './config.mjs';
 import { WereadError } from './errors.mjs';
-import { extractEncodeIdFromBookInfo } from './gateway.mjs';
 
 function sanitizeId(value) {
   return String(value ?? '').replace(/[^a-zA-Z0-9._-]/g, '_');
+}
+
+export function encodeBookId(bookId) {
+  const str = String(bookId);
+  const md5 = crypto.createHash('md5').update(str).digest('hex');
+  let result = md5.slice(0, 3);
+  let tag;
+  let chunks;
+  if (/^\d+$/.test(str)) {
+    tag = '3';
+    chunks = [];
+    for (let i = 0; i < str.length; i += 9) {
+      chunks.push(Number(str.slice(i, i + 9)).toString(16));
+    }
+  } else {
+    tag = '4';
+    let hex = '';
+    for (let i = 0; i < str.length; i += 1) {
+      hex += str.charCodeAt(i).toString(16);
+    }
+    chunks = [hex];
+  }
+  result += `${tag}2${md5.slice(-2)}`;
+  for (let i = 0; i < chunks.length; i += 1) {
+    const sub = chunks[i];
+    result += sub.length.toString(16).padStart(2, '0') + sub;
+    if (i < chunks.length - 1) result += 'g';
+  }
+  if (result.length < 20) {
+    result += md5.slice(0, 20 - result.length);
+  }
+  result += crypto.createHash('md5').update(result).digest('hex').slice(0, 3);
+  return result;
 }
 
 function normalizeTitle(title) {
@@ -75,7 +108,7 @@ function findChapterTitleInInfo(chapterInfoRaw, chapterUid) {
   return null;
 }
 
-export function createReader({ paths, gateway, browserSession } = {}) {
+export function createReader({ paths, gateway, webHttp, browserSession } = {}) {
   function getChapterCachePath(bookId, chapterUid) {
     return path.join(paths.chaptersDir, `${sanitizeId(bookId)}_${sanitizeId(chapterUid)}.json`);
   }
@@ -106,38 +139,33 @@ export function createReader({ paths, gateway, browserSession } = {}) {
     const map = loadBookMap();
     if (map[bookId]) return String(map[bookId]);
 
-    if (gateway) {
-      try {
-        const info = await gateway.call('/book/info', { bookId: String(bookId) });
-        const extracted = extractEncodeIdFromBookInfo(info.raw);
-        if (extracted) {
-          map[bookId] = extracted;
-          saveBookMap(map);
-          return extracted;
-        }
-      } catch (err) {
-        throw new WereadError('ENCODE_ID_UNRESOLVED', `Failed to resolve encodeId for bookId ${bookId}`, {
-          details: { bookId, cause: err instanceof Error ? err.message : String(err) },
-        });
-      }
-    }
-
-    throw new WereadError(
-      'ENCODE_ID_UNRESOLVED',
-      `Could not resolve encodeId for bookId ${bookId}; pass encodeId or configure WEREAD_API_KEY`,
-      { details: { bookId } },
-    );
+    const encoded = encodeBookId(bookId);
+    map[bookId] = encoded;
+    saveBookMap(map);
+    return encoded;
   }
 
   async function resolveChapterTitle({ bookId, chapterUid, chapterTitle }) {
     if (chapterTitle) return String(chapterTitle);
-    if (!bookId || chapterUid === undefined || chapterUid === null || !gateway) return null;
-    try {
-      const res = await gateway.call('/book/chapterinfo', { bookIds: String(bookId), bookId: String(bookId) });
-      return findChapterTitleInInfo(res.raw, chapterUid);
-    } catch {
-      return null;
+    if (!bookId || chapterUid === undefined || chapterUid === null) return null;
+    if (webHttp) {
+      try {
+        const res = await webHttp.request('POST', '/web/book/chapterInfos', {
+          body: { bookIds: [String(bookId)], synckeys: [0], teenmode: 0 },
+        });
+        const title = findChapterTitleInInfo(res.raw, chapterUid);
+        if (title) return title;
+      } catch {}
     }
+    if (gateway) {
+      try {
+        const res = await gateway.call('/book/chapterinfo', { bookIds: String(bookId), bookId: String(bookId) });
+        return findChapterTitleInInfo(res.raw, chapterUid);
+      } catch {
+        return null;
+      }
+    }
+    return null;
   }
 
   function formatChapterResponse(record, { cached, cachePath, offset = 0, limit = 12000, includeCoIndex = false, includeRawHtml = false }) {

@@ -4,8 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { attachGhostModeRoute, createBrowserSession, shouldBlockGhostRequest } from '../src/core/browser.mjs';
-import { createConfigStore, resolvePaths } from '../src/core/config.mjs';
-import { selectBestCapture } from '../src/core/reader.mjs';
+import { createConfigStore, readJsonIfExists, resolvePaths } from '../src/core/config.mjs';
+import { createReader, encodeBookId, selectBestCapture } from '../src/core/reader.mjs';
 
 test('shouldBlockGhostRequest blocks only POST /web/book/read', () => {
   assert.equal(shouldBlockGhostRequest('https://weread.qq.com/web/book/read', 'POST'), true);
@@ -121,4 +121,24 @@ test('selectBestCapture filters stale URL captures and picks highest co-span cou
     currentUrl: oldUrl,
   });
   assert.equal(pickedNoNav.capture, realCap);
+});
+
+test('encodeBookId matches verified WeRead ID formats and caches without gateway', async () => {
+  assert.equal(encodeBookId('635942'), '0633241059b4260632af2bf');
+  assert.equal(encodeBookId('3300069130'), '1cc32fc0813ab8181g010e2c');
+  assert.equal(
+    encodeBookId('CB_GTfGg3GhO9rh78P79f5A23YW'),
+    'd4542cb3643425f47546647673347684f3972683738503739663541323359571c3',
+  );
+
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'weread-enc-test-'));
+  try {
+    const paths = resolvePaths(home);
+    const reader = createReader({ paths });
+    const resolved = await reader.resolveEncodeId({ bookId: '635942' });
+    assert.equal(resolved, '0633241059b4260632af2bf');
+    assert.deepEqual(readJsonIfExists(paths.bookMapFile, {}), { 635942: '0633241059b4260632af2bf' });
+  } finally {
+    fs.rmSync(home, { recursive: true, force: true });
+  }
 });

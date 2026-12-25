@@ -16,7 +16,7 @@ export function createRuntime({
   const gateway = createGatewayClient({ paths, configStore, fetchImpl });
   const browserSession = createBrowserSession({ paths, configStore, chromiumImpl });
   const webHttp = createWebHttpClient({ paths, configStore, browserSession, fetchImpl });
-  const reader = createReader({ paths, gateway, browserSession });
+  const reader = createReader({ paths, gateway, webHttp, browserSession });
   const mutate = createMutator({ webHttp, reader });
 
   function getSessionStatus() {
