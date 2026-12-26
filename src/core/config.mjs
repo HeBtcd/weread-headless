@@ -10,8 +10,8 @@ export const DEFAULT_SKILL_VERSION = '1.0.4';
 export const GATEWAY_URL = 'https://i.weread.qq.com/api/agent/gateway';
 export const WEREAD_ORIGIN = 'https://weread.qq.com';
 export const CLIENT_API_ORIGIN = 'https://i.weread.qq.com';
-export const DEFAULT_CLIENT_V = '10.2.1.87';
-export const DEFAULT_CLIENT_UA = 'WeRead/10.2.1 (iPad; iOS 26.5; Scale/2.00)';
+export const DEFAULT_CLIENT_V = '10.3.1.10167786';
+export const DEFAULT_CLIENT_UA = 'okhttp/4.12.0';
 
 export function resolvePaths(homeDir = process.env.WEREAD_HOME || path.join(os.homedir(), '.weread-headless')) {
   const resolvedHome = path.resolve(homeDir);

@@ -2,7 +2,7 @@ import { CLIENT_API_ORIGIN, DEFAULT_CLIENT_UA, DEFAULT_CLIENT_V } from './config
 import { WereadError, isPlainObject } from './errors.mjs';
 
 export const KNOWN_CLIENT_CATALOG = Object.freeze([
-  { method: 'GET', path: '/shelf/sync', module: 'shelf', note: 'Query: userFlag=0, synckey=, teenmode=0, album=1; requires native client vid/skey headers' },
+  { method: 'GET', path: '/shelf/sync', module: 'shelf', note: 'Query: userFlag=0, synckey=, teenmode=0, album=1; requires native client vid/skey headers and non-WeRead User-Agent (e.g. okhttp/4.12.0)' },
   { method: 'POST', path: '/shelf/archive', module: 'shelf', note: 'Body: { bookIds, albumIds: [], archiveId (0 creates new folder), name }' },
   { method: 'POST', path: '/shelf/deleteArchive', module: 'shelf', note: 'Body: { archiveId, removeBooks: 0 }; always pass removeBooks: 0 and never delete built-in archiveId 1' },
 ]);
