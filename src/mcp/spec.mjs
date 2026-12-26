@@ -28,7 +28,7 @@ export const SERVER_INSTRUCTIONS = [
   'Use reader to capture encrypted chapter plaintext and lossless data-wr-co coordinates, cached locally and exposed via weread://chapter/{bookId}/{chapterUid}.',
   'Catalogs of verified endpoints and quirks live at weread://catalog/gateway, weread://catalog/web, and weread://catalog/client.',
   'locate returns ALL matches; mutate refuses ambiguous abstract matches unless occurrence or explicit range is supplied, and supports import_book, delete_review, and optional native-client archive_books/delete_archive.',
-  'Use raw (web_http, client_http, gateway_http, web_catalog, client_catalog, page_eval, cdp) as a non-exclusive escape hatch for any endpoint or DOM inspection.',
+  'Use raw (web_http, client_http, gateway_http, web_catalog, extract_web_catalog, client_catalog, page_eval, cdp) as a non-exclusive escape hatch for any endpoint or DOM inspection.',
 ].join(' ');
 
 export const MCP_TOOLS = Object.freeze([
@@ -196,7 +196,7 @@ export const MCP_TOOLS = Object.freeze([
       properties: {
         action: {
           type: 'string',
-          enum: ['web_http', 'client_http', 'gateway_http', 'web_catalog', 'client_catalog', 'page_eval', 'cdp'],
+          enum: ['web_http', 'client_http', 'gateway_http', 'web_catalog', 'extract_web_catalog', 'client_catalog', 'page_eval', 'cdp'],
         },
         method: { type: 'string' },
         path: { type: 'string' },
@@ -240,7 +240,7 @@ export const MCP_RESOURCES = Object.freeze([
   {
     uri: 'weread://catalog/web',
     name: 'WeRead Web Known Catalog',
-    description: 'Static reference list of verified weread.qq.com cookie-authenticated endpoints and quirks.',
+    description: 'Deterministically extracted catalog of weread.qq.com endpoints and routes from live JS bundles, merged with verified quirks.',
     mimeType: 'application/json',
   },
   {

@@ -5,7 +5,8 @@ import { WereadError } from './errors.mjs';
 import { KNOWN_GATEWAY_CATALOG, createGatewayClient } from './gateway.mjs';
 import { createMutator } from './mutate.mjs';
 import { createReader } from './reader.mjs';
-import { KNOWN_WEB_CATALOG, createWebHttpClient } from './web-http.mjs';
+import { extractLiveWebCatalog } from './web-extractor.mjs';
+import { KNOWN_WEB_CATALOG, WEB_CATALOG_META, createWebHttpClient } from './web-http.mjs';
 
 export function createRuntime({
   homeDir = undefined,
@@ -144,7 +145,11 @@ export function createRuntime({
           });
         }
         if (action === 'web_catalog' || action === 'web-catalog') {
-          return { ok: true, count: KNOWN_WEB_CATALOG.length, endpoints: KNOWN_WEB_CATALOG };
+          return { ok: true, ...WEB_CATALOG_META, endpoints: KNOWN_WEB_CATALOG };
+        }
+        if (action === 'extract_web_catalog' || action === 'extract-web-catalog') {
+          const catalog = await extractLiveWebCatalog({ fetchImpl });
+          return { ok: true, ...catalog };
         }
         if (action === 'client_catalog' || action === 'client-catalog') {
           return { ok: true, count: KNOWN_CLIENT_CATALOG.length, endpoints: KNOWN_CLIENT_CATALOG };

@@ -1,0 +1,1564 @@
+{
+  "extractedAt": "2026-12-26T12:30:17.973Z",
+  "origin": "https://weread.qq.com",
+  "bundleEntry": "https://cdn.weread.qq.com/web/wrwebnjlogic/js/app.ecf7eb14.js",
+  "chunksScanned": 50,
+  "appDecodedCalls": 19509,
+  "appStringArraySize": 5826,
+  "count": 142,
+  "endpoints": [
+    {
+      "path": "/mp/shelf/addToShelf",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "note": "Body: { bookIds: [...] }",
+      "verified": true
+    },
+    {
+      "path": "/mp/shelf/shelfFull",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "24.081dcd2e.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/act/activeinfinite",
+      "module": "act",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/act/sendinfinite",
+      "module": "act",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/ai/markShare",
+      "module": "ai",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/ai/proxy",
+      "module": "ai",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "19.1870e779.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/ai/query",
+      "module": "ai",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/ai/query_quid",
+      "module": "ai",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/ai/query_session_id",
+      "module": "ai",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/appcategory",
+      "module": "appcategory",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/appcategory/:categoryId",
+      "module": "appcategory",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/appreader",
+      "module": "appreader",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/appreader/",
+      "module": "appreader",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/appreader/:infoId",
+      "module": "appreader",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/addBookmark",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Body: { bookId, chapterUid, range, markText (base64 UTF-8), colorStyle (1-5), style (0-2), type: 1 }",
+      "verified": true
+    },
+    {
+      "path": "/web/book/albumRelated",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/bestbookmarks",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/bookmarklist",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js",
+        "9.30b76ae9.js"
+      ],
+      "note": "Query: bookId, syncKey=0 (camelCase syncKey=0 is required or endpoint returns {})",
+      "verified": true
+    },
+    {
+      "path": "/web/book/briefOutline",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/chapterInfos",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "note": "Body: { bookIds: [bookId], synckeys: [0], teenmode: 0 }",
+      "verified": true
+    },
+    {
+      "path": "/web/book/enRead",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/getProgress",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "19.1870e779.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/info",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/markStatus",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/outline",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/outline/check",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/outline/inner",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/outlinePublic",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/publicchapterInfos",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/publicinfos",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/read",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "19.1870e779.js",
+        "9.30b76ae9.js"
+      ],
+      "note": "Updates reading progress; blocked by Ghost Mode unless explicitly allowed",
+      "verified": true
+    },
+    {
+      "path": "/web/book/readInfo",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/readingStat",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/readReviews",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/removeBookmark",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Body: { bookmarkId }",
+      "verified": true
+    },
+    {
+      "path": "/web/book/search",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/search_v2",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/setreading",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/tags",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/tips",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/underlines",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/book/updateBookmark",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Body: { bookmarkId, colorStyle?, style? }",
+      "verified": true
+    },
+    {
+      "path": "/web/book/writeThoughts",
+      "module": "book",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/bookDetail",
+      "module": "bookDetail",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/bookDetail/",
+      "module": "bookDetail",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "27.e6168974.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/bookDetail/:infoId",
+      "module": "bookDetail",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/bookListInCategory/",
+      "module": "bookListInCategory",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "5.6593a6d9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/bookReview/list",
+      "module": "bookReview",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "27.e6168974.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/categories",
+      "module": "categories",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "13.83813e91.js",
+        "5.6593a6d9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/category",
+      "module": "category",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js",
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/category/:categoryId",
+      "module": "category",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/categoryinfo",
+      "module": "categoryinfo",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "5.6593a6d9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/confirm",
+      "module": "confirm",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/confirm/auth",
+      "module": "confirm",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/copyright",
+      "module": "copyright",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/cos/getcredential",
+      "module": "cos",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "24.081dcd2e.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/cos/notify",
+      "module": "cos",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "24.081dcd2e.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/cos/receive",
+      "module": "cos",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "24.081dcd2e.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/deviceInfo",
+      "module": "deviceInfo",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/dict/query",
+      "module": "dict",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/feedback",
+      "module": "feedback",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/feedback/upload",
+      "module": "feedback",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/flipcard",
+      "module": "flipcard",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/friendinvitedgift",
+      "module": "friendinvitedgift",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "5.6593a6d9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/getConfig",
+      "module": "getConfig",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "19.1870e779.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/confirm",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "25.05ada67e.js",
+        "30.996cc02d.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/confirm/infinite",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "25.05ada67e.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/getinfo",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "9.30b76ae9.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/getuid",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "9.30b76ae9.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/notify",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/notify/dismiss",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/renewal",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/session/init",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "9.30b76ae9.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/weblogin",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "9.30b76ae9.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/login/wxCode",
+      "module": "login",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/logout",
+      "module": "logout",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/mp/articles",
+      "module": "mp",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "19.1870e779.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/mp/content",
+      "module": "mp",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "19.1870e779.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/mp/cover",
+      "module": "mp",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/mp/reader",
+      "module": "mp",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js",
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/mp/reader/:infoId",
+      "module": "mp",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/mp/review/single",
+      "module": "mp",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "19.1870e779.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/balance",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "6.00ace330.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/buyBook",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/buyChapters",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/cancelAutoBuyChapter",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/directPayBook/create",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/directPayBook/query",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/memberCardCouponPacket",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "5.6593a6d9.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/memberCardSummary",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "6.00ace330.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/memberprice",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pay/payInkDevices",
+      "module": "pay",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "8.2f8d666a.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/pdf2epub/notify",
+      "module": "pdf2epub",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/promoActivity",
+      "module": "promoActivity",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/reader",
+      "module": "reader",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js",
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/reader/",
+      "module": "reader",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "27.e6168974.js",
+        "app.ecf7eb14.js",
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/reader/:infoId",
+      "module": "reader",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/reader/invitecode",
+      "module": "reader",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/reader/toggleTranslate",
+      "module": "reader",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/readingStat",
+      "module": "readingStat",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/recommend_books",
+      "module": "recommend_books",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "13.83813e91.js",
+        "5.6593a6d9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/redirect",
+      "module": "redirect",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/add",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Body: { bookId, chapterUid, content, type, isPrivate, abstract, range }",
+      "verified": true
+    },
+    {
+      "path": "/web/review/comment",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Body: { reviewId, content, commentId? }",
+      "verified": true
+    },
+    {
+      "path": "/web/review/commentlike",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/commentloadmore",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Query: reviewId, maxIdx, count, isExpandAll",
+      "verified": true
+    },
+    {
+      "path": "/web/review/delComment",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/delete",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "note": "Body: { reviewId }",
+      "verified": true
+    },
+    {
+      "path": "/web/review/detail/",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "21.bf4cc289.js",
+        "22.82f19f82.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/detail/:reviewId",
+      "module": "review",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/edit",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/editor/",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js",
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/editor/:infoId",
+      "module": "review",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/like",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/list",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js",
+        "9.30b76ae9.js"
+      ],
+      "note": "Query: bookId, listType=11, listMode=3, syncKey=0, mine=1 (type=4 book review, type=1 chapter thought)",
+      "verified": true
+    },
+    {
+      "path": "/web/review/list/best",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/review/single",
+      "module": "review",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "2.21e0ad32.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/search/author_books",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "28.e8b45cbf.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/search/books",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js",
+        "nuxt:rd22l7Ts.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/search/global",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "note": "Query: keyword, maxIdx=0, fragmentSize=120, count=5",
+      "verified": true
+    },
+    {
+      "path": "/web/search/hot",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/search/name_books",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "28.e8b45cbf.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/search/publisher_books",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "28.e8b45cbf.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/search/search_suggest",
+      "module": "search",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shareget",
+      "module": "shareget",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/sharegetone",
+      "module": "sharegetone",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "5.6593a6d9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shelf",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "13.83813e91.js",
+        "19.1870e779.js",
+        "9.30b76ae9.js",
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shelf/add",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shelf/archive/",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "14.435e0d9c.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shelf/archive/:archiveId",
+      "module": "shelf",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shelf/bookIds",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/shelf/removeFromShelf",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "verified"
+      ],
+      "note": "Body: { bookIds: [...] }",
+      "verified": true
+    },
+    {
+      "path": "/web/shelf/sync",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "6.00ace330.js"
+      ],
+      "note": "Returns books, archive folders, and bookProgress",
+      "verified": true
+    },
+    {
+      "path": "/web/shelf/syncBook",
+      "module": "shelf",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "6.00ace330.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/silentinfinite",
+      "module": "silentinfinite",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/trans/pdfepub",
+      "module": "trans",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "12.3757a05c.js",
+        "17.7f638fcf.js",
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/tts/pronounce",
+      "module": "tts",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "9.30b76ae9.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/upload",
+      "module": "upload",
+      "kind": "route",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "note": "Local book import via input.bookUpload_fileSelectPanel_file -> /web/cos/getcredential -> COS -> /web/cos/receive (TXT <= 20 MiB, others <= 300 MiB)",
+      "verified": true
+    },
+    {
+      "path": "/web/user",
+      "module": "user",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/user_config",
+      "module": "user_config",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    },
+    {
+      "path": "/web/user_config/modify",
+      "module": "user_config",
+      "kind": "api",
+      "methods": [],
+      "chunks": [
+        "app.ecf7eb14.js"
+      ],
+      "verified": false
+    }
+  ]
+}

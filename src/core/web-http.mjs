@@ -1,24 +1,24 @@
+import fs from 'node:fs';
 import { DEFAULT_UA, WEREAD_ORIGIN, readJsonIfExists } from './config.mjs';
 import { WereadError, isPlainObject } from './errors.mjs';
 
-export const KNOWN_WEB_CATALOG = Object.freeze([
-  { method: 'GET', path: '/web/shelf/sync', module: 'shelf', note: 'Returns books, archive folders, and bookProgress' },
-  { method: 'GET', path: '/web/search/global', module: 'search', note: 'Query: keyword, maxIdx=0, fragmentSize=120, count=5' },
-  { method: 'POST', path: '/web/book/chapterInfos', module: 'book', note: 'Body: { bookIds: [bookId], synckeys: [0], teenmode: 0 }' },
-  { method: 'GET', path: '/web/book/bookmarklist', module: 'notes', note: 'Query: bookId, syncKey=0 (camelCase syncKey=0 is required or endpoint returns {})' },
-  { method: 'GET', path: '/web/review/list', module: 'review', note: 'Query: bookId, listType=11, listMode=3, syncKey=0, mine=1 (type=4 book review, type=1 chapter thought)' },
-  { method: 'POST', path: '/web/review/add', module: 'review', note: 'Body: { bookId, chapterUid, content, type, isPrivate, abstract, range }' },
-  { method: 'POST', path: '/web/review/delete', module: 'review', note: 'Body: { reviewId }' },
-  { method: 'GET', path: '/web/review/commentloadmore', module: 'review', note: 'Query: reviewId, maxIdx, count, isExpandAll' },
-  { method: 'POST', path: '/web/review/comment', module: 'review', note: 'Body: { reviewId, content, commentId? }' },
-  { method: 'POST', path: '/web/book/addBookmark', module: 'notes', note: 'Body: { bookId, chapterUid, range, markText (base64 UTF-8), colorStyle (1-5), style (0-2), type: 1 }' },
-  { method: 'POST', path: '/web/book/updateBookmark', module: 'notes', note: 'Body: { bookmarkId, colorStyle?, style? }' },
-  { method: 'POST', path: '/web/book/removeBookmark', module: 'notes', note: 'Body: { bookmarkId }' },
-  { method: 'POST', path: '/mp/shelf/addToShelf', module: 'shelf', note: 'Body: { bookIds: [...] }' },
-  { method: 'POST', path: '/web/shelf/removeFromShelf', module: 'shelf', note: 'Body: { bookIds: [...] }' },
-  { method: 'POST', path: '/web/book/read', module: 'reader', note: 'Updates reading progress; blocked by Ghost Mode unless explicitly allowed' },
-  { method: 'PAGE', path: '/web/upload', module: 'shelf', note: 'Local book import via input.bookUpload_fileSelectPanel_file -> /web/cos/getcredential -> COS -> /web/cos/receive (TXT <= 20 MiB, others <= 300 MiB)' },
-]);
+const generatedCatalog = JSON.parse(
+  fs.readFileSync(new URL('./web-catalog.generated.json', import.meta.url), 'utf8'),
+);
+
+export const WEB_CATALOG_META = Object.freeze({
+  extractedAt: generatedCatalog.extractedAt,
+  origin: generatedCatalog.origin,
+  bundleEntry: generatedCatalog.bundleEntry,
+  chunksScanned: generatedCatalog.chunksScanned,
+  appDecodedCalls: generatedCatalog.appDecodedCalls,
+  appStringArraySize: generatedCatalog.appStringArraySize,
+  count: generatedCatalog.count,
+});
+
+export const KNOWN_WEB_CATALOG = Object.freeze(
+  generatedCatalog.endpoints.map((entry) => Object.freeze(entry)),
+);
 
 function matchesWereadDomain(domain) {
   const normalized = String(domain || '').toLowerCase();
