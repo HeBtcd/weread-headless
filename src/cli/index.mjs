@@ -11,8 +11,8 @@ const HELP = {
     'weread-headless gateway catalog',
     'weread-headless gateway <api_name> [--json <json>] [--param k=v]',
     'weread-headless reader <read|locate|cache-list|cache-clear|resolve_encode_id> [--json <json>]',
-    'weread-headless mutate <add_bookmark|update_bookmark|remove_bookmark|add_review|list_comments|add_comment|add_to_shelf|remove_from_shelf|update_progress> [--json <json>]',
-    'weread-headless raw <web-http|gateway-http|page-eval|cdp> [--json <json>]',
+    'weread-headless mutate <add_bookmark|update_bookmark|remove_bookmark|add_review|delete_review|list_comments|add_comment|add_to_shelf|remove_from_shelf|import_book|archive_books|delete_archive|update_progress> [--json <json>]',
+    'weread-headless raw <web-http|client-http|gateway-http|web-catalog|client-catalog|page-eval|cdp> [--json <json>]',
     'weread-headless mcp',
   ],
 };

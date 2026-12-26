@@ -1,10 +1,11 @@
 import { createBrowserSession } from './browser.mjs';
+import { KNOWN_CLIENT_CATALOG, createClientHttpClient } from './client-http.mjs';
 import { createConfigStore, resolvePaths } from './config.mjs';
 import { WereadError } from './errors.mjs';
 import { KNOWN_GATEWAY_CATALOG, createGatewayClient } from './gateway.mjs';
 import { createMutator } from './mutate.mjs';
 import { createReader } from './reader.mjs';
-import { createWebHttpClient } from './web-http.mjs';
+import { KNOWN_WEB_CATALOG, createWebHttpClient } from './web-http.mjs';
 
 export function createRuntime({
   homeDir = undefined,
@@ -16,8 +17,9 @@ export function createRuntime({
   const gateway = createGatewayClient({ paths, configStore, fetchImpl });
   const browserSession = createBrowserSession({ paths, configStore, chromiumImpl });
   const webHttp = createWebHttpClient({ paths, configStore, browserSession, fetchImpl });
+  const clientHttp = createClientHttpClient({ configStore, fetchImpl });
   const reader = createReader({ paths, gateway, webHttp, browserSession });
-  const mutate = createMutator({ webHttp, reader });
+  const mutate = createMutator({ webHttp, clientHttp, reader, browserSession });
 
   function getSessionStatus() {
     const cfg = configStore.get();
@@ -37,6 +39,12 @@ export function createRuntime({
         hasWrVid: Boolean(cookies.wrVid),
         hasWrSkey: Boolean(cookies.wrSkey),
         wrVid: cookies.wrVid || null,
+      },
+      client: {
+        hasCredentials: Boolean(cfg.clientVid && cfg.clientSkey),
+        vid: cfg.clientVid || null,
+        version: cfg.clientVersion,
+        userAgent: cfg.clientUserAgent,
       },
       browser,
     };
@@ -59,6 +67,10 @@ export function createRuntime({
           if (typeof args.skillVersion === 'string') patch.skillVersion = args.skillVersion;
           if (typeof args.userAgent === 'string') patch.userAgent = args.userAgent;
           if (typeof args.browserExecutable === 'string') patch.browserExecutable = args.browserExecutable;
+          if (typeof args.clientVid === 'string') patch.clientVid = args.clientVid;
+          if (typeof args.clientSkey === 'string') patch.clientSkey = args.clientSkey;
+          if (typeof args.clientVersion === 'string') patch.clientVersion = args.clientVersion;
+          if (typeof args.clientUserAgent === 'string') patch.clientUserAgent = args.clientUserAgent;
           const saved = configStore.update(patch);
           return { ok: true, configFile: paths.configFile, updatedKeys: Object.keys(patch), skillVersion: saved.skillVersion };
         }
@@ -98,10 +110,14 @@ export function createRuntime({
         if (action === 'update_bookmark' || action === 'updateBookmark') return mutate.updateBookmark(args);
         if (action === 'remove_bookmark' || action === 'removeBookmark') return mutate.removeBookmark(args);
         if (action === 'add_review' || action === 'addReview') return mutate.addReview(args);
+        if (action === 'delete_review' || action === 'deleteReview') return mutate.deleteReview(args);
         if (action === 'list_comments' || action === 'listComments') return mutate.listComments(args);
         if (action === 'add_comment' || action === 'addComment') return mutate.addComment(args);
         if (action === 'add_to_shelf' || action === 'addToShelf') return mutate.addToShelf(args);
         if (action === 'remove_from_shelf' || action === 'removeFromShelf') return mutate.removeFromShelf(args);
+        if (action === 'import_book' || action === 'importBook') return mutate.importBook(args);
+        if (action === 'archive_books' || action === 'archiveBooks') return mutate.archiveBooks(args);
+        if (action === 'delete_archive' || action === 'deleteArchive') return mutate.deleteArchive(args);
         if (action === 'update_progress' || action === 'updateProgress') return mutate.updateProgress(args);
         throw new WereadError('UNKNOWN_MUTATE_ACTION', `Unknown mutate action: ${action}`);
       }
@@ -115,6 +131,23 @@ export function createRuntime({
             headers: args.headers,
             autoRefresh: args.autoRefresh !== false,
           });
+        }
+        if (action === 'client_http' || action === 'client-http') {
+          return clientHttp.request(args.method || 'GET', args.path || args.url, {
+            query: args.query,
+            body: args.body,
+            headers: args.headers,
+            vid: args.vid,
+            skey: args.skey,
+            clientVersion: args.clientVersion,
+            clientUserAgent: args.clientUserAgent,
+          });
+        }
+        if (action === 'web_catalog' || action === 'web-catalog') {
+          return { ok: true, count: KNOWN_WEB_CATALOG.length, endpoints: KNOWN_WEB_CATALOG };
+        }
+        if (action === 'client_catalog' || action === 'client-catalog') {
+          return { ok: true, count: KNOWN_CLIENT_CATALOG.length, endpoints: KNOWN_CLIENT_CATALOG };
         }
         if (action === 'gateway_http' || action === 'gateway-http') {
           return gateway.call(args.api_name ?? args.apiName, args.params ?? {}, {
@@ -156,6 +189,28 @@ export function createRuntime({
             uri,
             mimeType: 'application/json',
             text: JSON.stringify(KNOWN_GATEWAY_CATALOG, null, 2),
+          },
+        ],
+      };
+    }
+    if (uri === 'weread://catalog/web') {
+      return {
+        contents: [
+          {
+            uri,
+            mimeType: 'application/json',
+            text: JSON.stringify(KNOWN_WEB_CATALOG, null, 2),
+          },
+        ],
+      };
+    }
+    if (uri === 'weread://catalog/client') {
+      return {
+        contents: [
+          {
+            uri,
+            mimeType: 'application/json',
+            text: JSON.stringify(KNOWN_CLIENT_CATALOG, null, 2),
           },
         ],
       };
@@ -239,6 +294,7 @@ export function createRuntime({
     gateway,
     browserSession,
     webHttp,
+    clientHttp,
     reader,
     mutate,
     getSessionStatus,

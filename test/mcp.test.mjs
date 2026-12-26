@@ -67,7 +67,10 @@ test('MCP handler supports initialize, ping, 5 tools, resources, and error codes
     assert.equal(sessionCall.result.structuredContent.homeDir, path.resolve(home));
 
     const resourcesList = await handler.handleRequest({ jsonrpc: '2.0', id: 6, method: 'resources/list' });
-    assert.equal(resourcesList.result.resources[0].uri, 'weread://catalog/gateway');
+    assert.deepEqual(
+      resourcesList.result.resources.map((r) => r.uri),
+      ['weread://catalog/gateway', 'weread://catalog/web', 'weread://catalog/client'],
+    );
 
     const templatesList = await handler.handleRequest({ jsonrpc: '2.0', id: 7, method: 'resources/templates/list' });
     assert.equal(templatesList.result.resourceTemplates[0].uriTemplate, 'weread://chapter/{bookId}/{chapterUid}');
@@ -79,6 +82,57 @@ test('MCP handler supports initialize, ping, 5 tools, resources, and error codes
       params: { uri: 'weread://catalog/gateway' },
     });
     assert.equal(readCatalog.result.contents[0].mimeType, 'application/json');
+
+    const readWebCatalog = await handler.handleRequest({
+      jsonrpc: '2.0',
+      id: 81,
+      method: 'resources/read',
+      params: { uri: 'weread://catalog/web' },
+    });
+    assert.equal(readWebCatalog.result.contents[0].mimeType, 'application/json');
+    assert.ok(JSON.parse(readWebCatalog.result.contents[0].text).some((e) => e.path === '/web/book/bookmarklist'));
+
+    const readClientCatalog = await handler.handleRequest({
+      jsonrpc: '2.0',
+      id: 82,
+      method: 'resources/read',
+      params: { uri: 'weread://catalog/client' },
+    });
+    assert.equal(readClientCatalog.result.contents[0].mimeType, 'application/json');
+    assert.ok(JSON.parse(readClientCatalog.result.contents[0].text).some((e) => e.path === '/shelf/deleteArchive'));
+
+    const rawWebCatalog = await handler.handleRequest({
+      jsonrpc: '2.0',
+      id: 83,
+      method: 'tools/call',
+      params: { name: 'raw', arguments: { action: 'web_catalog' } },
+    });
+    assert.equal(rawWebCatalog.result.structuredContent.ok, true);
+    assert.ok(rawWebCatalog.result.structuredContent.count > 10);
+
+    const rawClientCatalog = await handler.handleRequest({
+      jsonrpc: '2.0',
+      id: 84,
+      method: 'tools/call',
+      params: { name: 'raw', arguments: { action: 'client_catalog' } },
+    });
+    assert.equal(rawClientCatalog.result.structuredContent.ok, true);
+    assert.equal(rawClientCatalog.result.structuredContent.count, 3);
+
+    await handler.handleRequest({
+      jsonrpc: '2.0',
+      id: 85,
+      method: 'tools/call',
+      params: { name: 'session', arguments: { action: 'configure', clientVid: '999', clientSkey: 'sk' } },
+    });
+    const sessionAfter = await handler.handleRequest({
+      jsonrpc: '2.0',
+      id: 86,
+      method: 'tools/call',
+      params: { name: 'session', arguments: { action: 'status' } },
+    });
+    assert.equal(sessionAfter.result.structuredContent.client.hasCredentials, true);
+    assert.equal(sessionAfter.result.structuredContent.client.vid, '999');
 
     const readChapter = await handler.handleRequest({
       jsonrpc: '2.0',

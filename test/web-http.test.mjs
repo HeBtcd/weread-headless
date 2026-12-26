@@ -175,6 +175,15 @@ test('mutate validates bookmark styles, ghost mode guard, and ambiguous abstract
     await mutate.addToShelf({ bookIds: ['b1'] });
     assert.equal(calls.length, 5);
     assert.equal(calls[4].endpoint, '/mp/shelf/addToShelf');
+
+    await assert.rejects(
+      () => mutate.deleteReview({ reviewId: '' }),
+      (err) => err.code === 'INVALID_REVIEW_ID',
+    );
+    await mutate.deleteReview({ reviewId: 'rev-1' });
+    assert.equal(calls.length, 6);
+    assert.equal(calls[5].endpoint, '/web/review/delete');
+    assert.deepEqual(calls[5].opts.body, { reviewId: 'rev-1' });
   } finally {
     fs.rmSync(home, { recursive: true, force: true });
   }

@@ -9,6 +9,9 @@ export const DEFAULT_UA =
 export const DEFAULT_SKILL_VERSION = '1.0.4';
 export const GATEWAY_URL = 'https://i.weread.qq.com/api/agent/gateway';
 export const WEREAD_ORIGIN = 'https://weread.qq.com';
+export const CLIENT_API_ORIGIN = 'https://i.weread.qq.com';
+export const DEFAULT_CLIENT_V = '10.2.1.87';
+export const DEFAULT_CLIENT_UA = 'WeRead/10.2.1 (iPad; iOS 26.5; Scale/2.00)';
 
 export function resolvePaths(homeDir = process.env.WEREAD_HOME || path.join(os.homedir(), '.weread-headless')) {
   const resolvedHome = path.resolve(homeDir);
@@ -59,6 +62,10 @@ export function loadConfig(paths) {
     skillVersion: process.env.WEREAD_SKILL_VERSION || stored.skillVersion || DEFAULT_SKILL_VERSION,
     userAgent: process.env.WEREAD_USER_AGENT || stored.userAgent || DEFAULT_UA,
     browserExecutable: process.env.WEREAD_BROWSER_EXE || stored.browserExecutable || '',
+    clientVid: process.env.WEREAD_CLIENT_VID || stored.clientVid || '',
+    clientSkey: process.env.WEREAD_CLIENT_SKEY || stored.clientSkey || '',
+    clientVersion: process.env.WEREAD_CLIENT_V || stored.clientVersion || DEFAULT_CLIENT_V,
+    clientUserAgent: process.env.WEREAD_CLIENT_UA || stored.clientUserAgent || DEFAULT_CLIENT_UA,
   };
 }
 
